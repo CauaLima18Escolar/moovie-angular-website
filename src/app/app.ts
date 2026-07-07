@@ -1,12 +1,11 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
+import { SeeMovies } from './components/see-movies/see-movies';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [SeeMovies],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
 export class App {
-  protected readonly title = signal('moovie');
 }

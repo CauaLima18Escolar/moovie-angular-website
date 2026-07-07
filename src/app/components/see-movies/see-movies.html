@@ -1,0 +1,30 @@
+<main class="container">
+    <fieldset class="row align-items-center">
+        <div class="col">
+            <input class="form-control my-4" type="text" placeholder="Busque por um filme aqui" #searchInput>
+        </div>
+        <div class="col-auto">
+            <button (click)="searchForMovies(searchInput.value)" class="btn btn-primary justify-self-end">Buscar</button>
+        </div>
+    </fieldset>
+
+    <div class="row g-4">
+        @for (filme of getMovies(); track $index) {
+        <div class="col-12 col-md-6 col-lg-4 col-xl-3">
+            <div class="card h-100">
+                <img [src]="filme.Poster" [alt]="filme.Title" class="card-img-top movie-poster">
+
+                <div class="card-body">
+                    <h5 class="card-title">{{ filme.Title }}</h5>
+                    <p class="card-text">
+                        Ano: {{ filme.Year }}
+                    </p>
+                    <p class="card-text">
+                        Tipo: {{ filme.Type }}
+                    </p>
+                </div>
+            </div>
+        </div>
+        }
+    </div>
+</main>
